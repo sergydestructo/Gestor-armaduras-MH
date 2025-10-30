@@ -1,11 +1,9 @@
 import java.util.Scanner;
 
 public class UI {
-    private final Scanner scan;
     private final SetList setList;
 
-    public UI(Scanner scanner, SetList setList) {
-        this.scan = scanner;
+    public UI(SetList setList) {
         this.setList = setList;
     }
 
@@ -17,7 +15,7 @@ public class UI {
             System.out.println("1) Create a New Set. \n2) Check Created Sets. \n3) Exit.");
             addSpace();
 
-            int action = Integer.parseInt(scan.nextLine());
+            int action = InputManagement.readInt("1) Create a New Set. \n2) Check Created Sets. \n3) Exit.");
 
             switch (action) {
                 case 1:
