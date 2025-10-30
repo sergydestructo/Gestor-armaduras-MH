@@ -1,5 +1,3 @@
-import java.util.Scanner;
-
 public class UI {
     private final SetList setList;
 
@@ -12,7 +10,6 @@ public class UI {
         addSpace();
         
         while(true) {
-            System.out.println("1) Create a New Set. \n2) Check Created Sets. \n3) Exit.");
             addSpace();
 
             int action = InputManagement.readInt("1) Create a New Set. \n2) Check Created Sets. \n3) Exit.");
@@ -20,23 +17,17 @@ public class UI {
             switch (action) {
                 case 1:
                     addSpace();
-                    System.out.print("WEAPON: ");
-                    String weaponSlot = scan.nextLine();
-                    System.out.print("HEAD: ");
-                    String headSlot = scan.nextLine();
-                    System.out.print("CHEST: ");
-                    String chestSlot = scan.nextLine();
-                    System.out.print("ARMS: ");
-                    String armsSlot = scan.nextLine();
-                    System.out.print("WAIST: ");
-                    String waistSlot = scan.nextLine();
-                    System.out.print("LEGS: ");
-                    String legsSlot = scan.nextLine();
+                    String weaponSlot = InputManagement.readString("WEAPON: ");
+                    String headSlot = InputManagement.readString("HEAD: ");
+                    String chestSlot = InputManagement.readString("CHEST: ");
+                    String armsSlot = InputManagement.readString("ARMS: ");
+                    String waistSlot = InputManagement.readString("WAIST: ");
+                    String legsSlot = InputManagement.readString("LEGS: ");
 
                     ArmorSet set = new ArmorSet(weaponSlot, headSlot, chestSlot, armsSlot, waistSlot, legsSlot);
 
-                    System.out.print("Name your set: ");
-                    String setName = scan.nextLine();
+
+                    String setName = InputManagement.readString("Set name: ");
                     addSpace();
                     setList.addSet(setName, set);
                     addSpace();
@@ -45,45 +36,39 @@ public class UI {
                     
                 case 2:
                     // Comprobar set //
-                    System.out.print("Type set's name: ");
-                    String checkedSet = scan.nextLine();
+                    String checkedSet = InputManagement.readString("Set name: ");
                     addSpace();
+
                     int checkedStatus = setList.checkSet(checkedSet);
+
                     addSpace();
 
                     // Opciones de modificación de Set //
                     if (checkedStatus == 0) {
-                        System.out.println("1) Modify Set. \n2) Delete Set. \n3) Go Back.");
                         addSpace();
-                        action = Integer.parseInt(scan.nextLine());
+                        action = InputManagement.readInt("1) Modify Set. \n2) Delete Set. \n3) Go Back.");
 
                         switch (action) {
                             case 1 -> {
                                 addSpace();
-                                System.out.println("1) Weapon. \n2) Head. \n3) Chest. \n4) Arms. \n5) Waist. \n6) Legs.");
                                 addSpace();
-                                action = Integer.parseInt(scan.nextLine());
-                                System.out.print("Name of the new piece?: ");
-                                String newPiece = scan.nextLine();
+
+                                action = InputManagement.readInt("1) Weapon. \n2) Head. \n3) Chest. \n4) Arms. \n5) Waist. \n6) Legs.");
+                                String newPiece = InputManagement.readString("New Piece: ");
+
                                 setList.modifySet(checkedSet, action, newPiece);
+
                                 addSpace();
                                 System.out.println("Set modified!");
                                 addSpace();
                             }
                             case 2 -> {
-                                System.out.print("Are you sure you want to the delete the set " + checkedSet + "? (Y/n): ");
-                                String confirmation = scan.nextLine();
-
-                                if (confirmation.equals("Y") || confirmation.equals("y") || confirmation.equals("") ) {
-                                    setList.deleteSet(checkedSet);
-                                    addSpace();
-                                }
+                                InputManagement.readConfirmation("Are you sure you want to the delete the set " + checkedSet);
                             }
                         }
-
                     }
-
                     break;
+
                 case 3:
                     System.out.println("¡Hasta la próxima!");
                     System.exit(0);
@@ -96,9 +81,9 @@ public class UI {
     }
 
     public void addSpace() {
-        System.out.println("");
+        System.out.println();
         System.out.println("===============================================");
-        System.out.println("");
+        System.out.println();
 
     }
 }
