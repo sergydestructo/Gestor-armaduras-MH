@@ -63,7 +63,10 @@ public class UI {
                                 addSpace();
                             }
                             case 2 -> {
-                                InputManagement.readConfirmation("Are you sure you want to the delete the set " + checkedSet);
+                                boolean confirmation = InputManagement.readConfirmation("Are you sure you want to the delete the set " + checkedSet);
+                                if (confirmation) {
+                                    setList.deleteSet(checkedSet);
+                                }
                             }
                         }
                     }
